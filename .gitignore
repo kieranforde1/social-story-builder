@@ -44,3 +44,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# real seed data (names and personal details)
+/scripts/seed-data.local.json

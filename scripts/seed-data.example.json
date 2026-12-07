@@ -1,0 +1,15 @@
+{
+  "people": [
+    { "name": "Alex", "relation": "sibling", "alsoCalled": "Al" },
+    { "name": "Aunt Sam", "relation": "aunt", "alsoCalled": "Sam" },
+    { "name": "Biscuit", "relation": "pet dog", "alsoCalled": null }
+  ],
+  "profile": {
+    "age": 10,
+    "sentenceComplexity": "simple",
+    "sensoryNotes": ["Example: prefers soft lighting"],
+    "copingStrategies": ["Example: take a short break"],
+    "likes": ["Example: dinosaurs"],
+    "heroPhotoUrl": null
+  }
+}
