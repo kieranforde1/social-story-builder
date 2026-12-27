@@ -60,7 +60,7 @@ for (const person of PEOPLE) {
   } else {
     // Update relation in case it changed
     await db.update(people)
-      .set({ relation: person.relation, alsoCalled: person.alsoCalled ?? undefined })
+      .set({ relation: person.relation, alsoCalled: person.alsoCalled ?? null })
       .where(eq(people.name, person.name))
     console.log(`  ~ ${person.name} (updated)`)
   }
