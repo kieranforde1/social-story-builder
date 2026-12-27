@@ -12,13 +12,7 @@ import { resolve } from 'path'
 
 // Load .env.local
 try {
-  const envLocal = readFileSync(resolve(process.cwd(), '.env.local'), 'utf8')
-  for (const line of envLocal.split('\n')) {
-    const [key, ...rest] = line.split('=')
-    if (key && rest.length && !process.env[key]) {
-      process.env[key] = rest.join('=').trim()
-    }
-  }
+  process.loadEnvFile('.env.local')
 } catch { /* rely on env vars */ }
 
 if (!process.env.DATABASE_URL) {
@@ -66,7 +60,7 @@ for (const person of PEOPLE) {
   } else {
     // Update relation in case it changed
     await db.update(people)
-      .set({ relation: person.relation, alsoCalled: person.alsoCalled ?? undefined })
+      .set({ relation: person.relation, alsoCalled: person.alsoCalled ?? null })
       .where(eq(people.name, person.name))
     console.log(`  ~ ${person.name} (updated)`)
   }

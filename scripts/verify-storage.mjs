@@ -5,21 +5,10 @@
  *
  * Requires DATABASE_URL and BLOB_READ_WRITE_TOKEN to be set.
  */
-import { readFileSync } from 'fs'
-import { resolve } from 'path'
-
 // Load .env.local manually
 try {
-  const envLocal = readFileSync(resolve(process.cwd(), '.env.local'), 'utf8')
-  for (const line of envLocal.split('\n')) {
-    const [key, ...rest] = line.split('=')
-    if (key && rest.length && !process.env[key]) {
-      process.env[key] = rest.join('=').trim()
-    }
-  }
-} catch {
-  // .env.local not found — rely on actual env vars
-}
+  process.loadEnvFile('.env.local')
+} catch { /* rely on env vars */ }
 
 const dbUrl = process.env.DATABASE_URL
 const blobToken = process.env.BLOB_READ_WRITE_TOKEN

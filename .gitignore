@@ -46,4 +46,5 @@ yarn-error.log*
 next-env.d.ts
 
 # real seed data (names and personal details)
-/scripts/seed-data.local.json
+/scripts/seed-data*.json
+!/scripts/seed-data.example.json
