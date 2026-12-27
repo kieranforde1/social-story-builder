@@ -3,7 +3,6 @@
  * Requires the app to already be running (or run via playwright's webServer).
  * This script just confirms the build artifact is valid and the route exists.
  */
-import { execSync } from 'child_process'
 
 // Build is already run before this script via `npm run build && node scripts/verify-scaffold.mjs`
 // Here we just confirm .next directory has the expected output
