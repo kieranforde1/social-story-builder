@@ -7,13 +7,7 @@ import { resolve } from 'path'
 import { execSync } from 'child_process'
 
 try {
-  const envLocal = readFileSync(resolve(process.cwd(), '.env.local'), 'utf8')
-  for (const line of envLocal.split('\n')) {
-    const [key, ...rest] = line.split('=')
-    if (key && rest.length && !process.env[key]) {
-      process.env[key] = rest.join('=').trim()
-    }
-  }
+  process.loadEnvFile('.env.local')
 } catch { /* rely on env vars */ }
 
 if (!process.env.DATABASE_URL) {
